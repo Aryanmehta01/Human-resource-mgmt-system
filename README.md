@@ -9,6 +9,20 @@ A lightweight Human Resource Management System (HRMS Lite) for managing employee
 
 This stack is quick to develop, easy to reason about, and straightforward to deploy (e.g. Vercel for frontend, Render/Railway for backend).
 
+### Deploying the Frontend to Vercel
+
+This repository is organized as a monorepo. The frontend lives in the `frontend/` folder and is configured to deploy on Vercel as a static site.
+
+1. Sign in to Vercel and create a new project from this repository.
+2. Vercel will run the root `build` script (see `package.json`) which installs frontend deps and builds `frontend/`.
+3. In the Vercel project settings, add an environment variable to point the frontend to your backend API (if hosted elsewhere):
+  - `VITE_API_BASE_URL` = `https://your-backend-url` (or `http://localhost:8000` for local testing)
+4. The default `vercel.json` in the repo tells Vercel to serve `frontend/dist` as the site output.
+
+Note: This configuration deploys only the frontend to Vercel. The FastAPI backend should be deployed separately (Render, Railway, Fly, or Heroku are good options) and the resulting base URL set as `VITE_API_BASE_URL` in Vercel.
+
+If you want, I can also add a small `api/` serverless shim for some endpoints on Vercel, but a full FastAPI deployment is better on a dedicated Python host.
+
 ### Running Locally
 
 1. **Backend**
