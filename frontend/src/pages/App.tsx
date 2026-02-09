@@ -34,10 +34,10 @@ export function App() {
         )}
 
         {/* Main Content */}
-        <main className={`flex-1 transition-all ${isSidebarOpen ? (isSidebarCollapsed ? 'md:ml-20' : 'md:ml-64') : 'md:ml-0'}`}>
+        <main className="flex-1 transition-all">
           {/* Header */}
           <header className="border-b border-slate-700 bg-gradient-to-r from-slate-800 to-slate-900 shadow-lg">
-            <div className={`flex w-full max-w-full items-center justify-between py-5 ${isSidebarOpen ? 'pl-0 sm:pl-4 lg:pl-6 pr-4' : 'px-4 sm:px-6 lg:px-8'}`}>
+            <div className={`flex w-full max-w-full items-center justify-between py-5 px-4 sm:px-6 lg:px-8`}>
               <div className="flex items-center gap-4">
                 {/* Desktop collapse button */}
                 <button
@@ -77,7 +77,7 @@ export function App() {
           </header>
 
           {/* Page Content */}
-          <div className={`w-full max-w-full py-8 transition-all ${isSidebarOpen ? 'pl-0 sm:pl-4 lg:pl-6 pr-4' : 'px-4 sm:px-6 lg:px-8'}`}>
+          <div className="w-full max-w-full py-8 transition-all px-4 sm:px-6 lg:px-8">
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/employees" element={<Employees />} />
