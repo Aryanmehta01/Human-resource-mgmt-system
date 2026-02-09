@@ -1,0 +1,24 @@
+## Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+## Node
+node_modules/
+dist/
+.vite/
+build/
+
+## Env
+.env
+.env.*
+
+## macOS
+.DS_Store
+
+## Editor
+.vscode/
+*.swp
